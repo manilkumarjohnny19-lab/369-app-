@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>369 — Manifestation Method</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07070c;
+      --card-surface: rgba(20, 20, 32, 0.72);
+      --gold-primary: #eab308;
+      --gold-glow: rgba(234, 179, 8, 0.25);
+    }
+    body {
+      background-color: var(--bg-void);
+      color: #f4f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(120, 80, 220, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.08) 0%, transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .glass-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .glass-card-active {
+      border-color: rgba(234, 179, 8, 0.38);
+      box-shadow: 0 20px 45px -12px rgba(234, 179, 8, 0.16), inset 0 1px 0 rgba(234, 179, 8, 0.15);
+    }
+    .sacred-ring {
+      animation: slowSpin 38s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+    .glow-orb {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #09090b;
+      box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-gold:active {
+      transform: scale(0.95);
+    }
+    .shake-reset {
+      animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+  </style>
+</head>
+<body class="pb-24 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Strict Reset Warning Toast / Banner -->
+  <div id="resetBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-rose-950/90 border border-rose-500/40 backdrop-blur-xl text-rose-100 px-4 py-3.5 rounded-2xl shadow-2xl flex items-start gap-3 transition-all">
+    <div class="w-8 h-8 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0 mt-0.5 text-rose-400 font-bold">!</div>
+    <div class="flex-1 text-xs leading-relaxed">
+      <p class="font-bold text-rose-300 text-sm mb-0.5">Cycle Reset to Day 1</p>
+      <p id="resetReason">You missed a day in your 3·6·9 alignment. Unbroken daily devotion is required—starting fresh from Day 1.</p>
+    </div>
+    <button onclick="dismissResetBanner()" class="text-rose-400 hover:text-white text-lg leading-none px-1">&times;</button>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-lg mx-auto px-4 pt-6">
+    
+    <!-- Top Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500/20 to-purple-600/20 border border-amber-400/30 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-amber-400 sacred-ring" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
+            <polygon points="32,8 53,44 11,44" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="32" cy="32" r="5" fill="currentColor" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-display text-2xl font-bold tracking-wide text-white">369</h1>
+            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">Strict Mode</span>
+          </div>
+          <p class="text-xs text-zinc-400">Miss 1 day &rarr; Reset to Day 1</p>
+        </div>
+      </div>
+
+      <button onclick="openIntentionModal()" class="text-xs font-medium px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition flex items-center gap-1.5">
+        <span>&#9998;</span> Intention
+      </button>
+    </header>
+
+    <!-- Day Streak & Progress Hero Card -->
+    <section id="heroCard" class="glass-card glass-card-active rounded-3xl p-5 mb-5 relative overflow-hidden">
+      <div class="glow-orb absolute -right-10 -top-10 w-36 h-36 rounded-full bg-amber-500/15 blur-2xl pointer-events-none"></div>
+      
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-amber-400/90 font-semibold">Unbroken Streak</span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="dayCountDisplay" class="font-serif-display text-5xl font-bold text-white">Day 1</span>
+            <span class="text-sm text-zinc-400 font-medium">/ 33 Cycle</span>
+          </div>
+        </div>
+
+        <!-- Circular Daily Completion Ring -->
+        <div class="relative w-16 h-16 flex items-center justify-center">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,0.08)" stroke-width="5" fill="none"/>
+            <circle id="dailyProgressRing" cx="32" cy="32" r="27" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" fill="none"
+              stroke-dasharray="169.6" stroke-dashoffset="169.6" class="transition-all duration-500"/>
+          </svg>
+          <div class="absolute text-center">
+            <span id="totalDoneToday" class="text-sm font-bold text-white">0</span>
+            <span class="text-[10px] text-zinc-400 block -mt-1">/18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Manifestation Intention Box -->
+      <div onclick="openIntentionModal()" class="cursor-pointer rounded-2xl bg-black/40 border border-white/10 hover:border-amber-500/40 p-3.5 transition group">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Active Affirmation</span>
+          <span class="text-[11px] text-amber-400 opacity-80 group-hover:opacity-100">Edit &rarr;</span>
+        </div>
+        <p id="activeIntentionText" class="font-serif-display italic text-lg text-amber-100 leading-snug">
+          "I am effortlessly attracting abundance, clarity, and aligned opportunities into my life."
+        </p>
+      </div>
+
+      <!-- 7-Day Mini Tracker Strip -->
+      <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between">
+        <span class="text-[11px] text-zinc-400">Strict Rule: Complete all 18 daily</span>
+        <div id="streakDots" class="flex items-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- 3 - 6 - 9 Ritual Cards -->
+    <main class="space-y-4">
+      
+      <!-- MORNING (3x) -->
+      <div id="card-morning" class="glass-card rounded-3xl p-5 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-serif-display text-xl font-bold">3</div>
+            <div>
+              <h2 class="font-semibold text-white text-base">Morning — Set Intention</h2>
+              <p class="text-xs text-zinc-400">Write or anchor your desire 3 times</p>
+            </div>
+          </div>
+          <span id="badge-morning" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">0 / 3</span>
+        </div>
+
+        <div id="slots-morning" class="space-y-2.5 mt-3"></div>
+      </div>
+
+      <!-- AFTERNOON (6x) -->
+      <div id="card-afternoon" class="glass-card rounded-3xl p-5 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 font-serif-display text-xl font-bold">6</div>
+            <div>
+              <h2 class="font-semibold text-white text-base">Afternoon — Amplify Focus</h2>
+              <p class="text-xs text-zinc-400">Reinforce alignment 6 times</p>
+            </div>
+          </div>
+          <span id="badge-afternoon" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">0 / 6</span>
+        </div>
+
+        <div id="slots-afternoon" class="space-y-2.5 mt-3"></div>
+      </div>
+
+      <!-- NIGHT (9x) -->
+      <div id="card-night" class="glass-card rounded-3xl p-5 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 font-serif-display text-xl font-bold">9</div>
+            <div>
+              <h2 class="font-semibold text-white text-base">Night — Surrender &amp; Seal</h2>
+              <p class="text-xs text-zinc-400">Imprint into subconscious 9 times</p>
+            </div>
+          </div>
+          <span id="badge-night" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">0 / 9</span>
+        </div>
+
+        <div id="slots-night" class="space-y-2.5 mt-3"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Interactive Preview & Streak Simulator Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-t border-white/10 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <span class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold hidden sm:inline">Test Rules:</span>
+      <button onclick="completeAllToday()" class="flex-1 py-2 px-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold transition">
+        &#10003; Auto-Fill Today
+      </button>
+      <button onclick="simulateNextDay()" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-[11px] font-semibold transition">
+        &#8594; Next Day (+1)
+      </button>
+      <button onclick="simulateMissedDay()" class="flex-1 py-2 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition">
+        &#8634; Miss 1 Day (Reset)
+      </button>
+    </div>
+  </div>
+
+  <!-- Intention Edit Modal -->
+  <div id="intentionModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-amber-500/30">
+      <h3 class="font-serif-display text-2xl font-bold text-white mb-1">Set Your 369 Intention</h3>
+      <p class="text-xs text-zinc-400 mb-4">Write in the present tense as if it has already manifested.</p>
+      <textarea id="intentionInput" rows="3" class="w-full rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none p-3.5 text-sm text-white leading-relaxed" placeholder="I am grateful that..."></textarea>
+      <div class="flex items-center justify-end gap-2.5 mt-4">
+        <button onclick="closeIntentionModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white">Cancel</button>
+        <button onclick="saveIntention()" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-bold">Save Intention</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ritual_369_strict_v1';
+
+    function getTodayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    function dayDiff(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    const defaultState = {
+      dayNumber: 1,
+      intention: "I am effortlessly attracting abundance, clarity, and aligned opportunities into my life.",
+      lastActiveDate: getTodayStr(),
+      completedToday: {
+        morning: [false, false, false],
+        afternoon: [false, false, false, false, false, false],
+        night: [false, false, false, false, false, false, false, false, false]
+      },
+      textsToday: {
+        morning: ["", "", ""],
+        afternoon: ["", "", "", "", "", ""],
+        night: ["", "", "", "", "", "", "", "", ""]
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        saveStateToStorage(defaultState);
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+      const parsed = JSON.parse(raw);
+      const today = getTodayStr();
+      const diff = dayDiff(parsed.lastActiveDate, today);
+
+      if (diff === 1) {
+        // Check if yesterday was 100% completed (all 18)
+        const prevTotal = countCompleted(parsed.completedToday);
+        if (prevTotal === 18) {
+          parsed.dayNumber += 1;
+          parsed.lastActiveDate = today;
+          parsed.completedToday = JSON.parse(JSON.stringify(defaultState.completedToday));
+          parsed.textsToday = JSON.parse(JSON.stringify(defaultState.textsToday));
+          saveStateToStorage(parsed);
+        } else {
+          // Missed completing yesterday -> strict reset to Day 1
+          return triggerStrictReset(parsed.intention, "Yesterday's 18 entries were incomplete. Your cycle has reset to Day 1.");
+        }
+      } else if (diff > 1) {
+        // Missed 1 or more full days -> strict reset to Day 1
+        return triggerStrictReset(parsed.intention, `You missed ${diff - 1} day(s). Strict 3·6·9 rule triggered—restarting from Day 1.`);
+      }
+      return parsed;
+    }
+
+    function triggerStrictReset(keepIntention, reasonText) {
+      const fresh = JSON.parse(JSON.stringify(defaultState));
+      fresh.intention = keepIntention || defaultState.intention;
+      fresh.lastActiveDate = getTodayStr();
+      saveStateToStorage(fresh);
+      setTimeout(() => {
+        document.getElementById('resetReason').textContent = reasonText;
+        document.getElementById('resetBanner').classList.remove('hidden');
+        const hero = document.getElementById('heroCard');
+        hero.classList.remove('shake-reset');
+        void hero.offsetWidth;
+        hero.classList.add('shake-reset');
+      }, 150);
+      return fresh;
+    }
+
+    function saveStateToStorage(obj = state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    function countCompleted(comp = state.completedToday) {
+      return [...comp.morning, ...comp.afternoon, ...comp.night].filter(Boolean).length;
+    }
+
+    function renderAll() {
+      document.getElementById('dayCountDisplay').textContent = `Day ${state.dayNumber}`;
+      document.getElementById('activeIntentionText').textContent = `"${state.intention}"`;
+
+      const done = countCompleted();
+      document.getElementById('totalDoneToday').textContent = done;
+
+      // Update circular ring (circumference = 169.6)
+      const pct = done / 18;
+      const offset = 169.6 - (169.6 * pct);
+      document.getElementById('dailyProgressRing').style.strokeDashoffset = offset;
+
+      // Render 7-day mini dots
+      const dotsEl = document.getElementById('streakDots');
+      dotsEl.innerHTML = '';
+      const currentCyclePos = ((state.dayNumber - 1) % 7) + 1;
+      for (let i = 1; i <= 7; i++) {
+        const dot = document.createElement('div');
+        const isPast = i < currentCyclePos;
+        const isCurrent = i === currentCyclePos;
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all ${
+          isPast ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]' :
+          isCurrent ? (done === 18 ? 'bg-emerald-400 scale-125' : 'bg-amber-400/50 ring-2 ring-amber-400') :
+          'bg-white/10'
+        }`;
+        dotsEl.appendChild(dot);
+      }
+
+      renderSection('morning', 3, 'amber');
+      renderSection('afternoon', 6, 'purple');
+      renderSection('night', 9, 'indigo');
+    }
+
+    function renderSection(period, count, color) {
+      const container = document.getElementById(`slots-${period}`);
+      const badge = document.getElementById(`badge-${period}`);
+      const doneCount = state.completedToday[period].filter(Boolean).length;
+      badge.textContent = `${doneCount} / ${count}`;
+
+      if (doneCount === count) {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10';
+      }
+
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const isDone = state.completedToday[period][i];
+        const row = document.createElement('div');
+        row.className = `flex items-center gap-2.5 p-2 rounded-2xl border transition-all ${
+          isDone
+            ? 'bg-emerald-950/25 border-emerald-500/30'
+            : 'bg-black/35 border-white/8 hover:border-white/15'
+        }`;
+
+        row.innerHTML = `
+          <span class="w-6 h-6 rounded-xl text-[11px] font-bold flex items-center justify-center shrink-0 ${
+            isDone ? 'bg-emerald-500 text-zinc-950' : 'bg-white/5 text-zinc-400'
+          }">${i + 1}</span>
+          <input
+            type="text"
+            value="${escapeHtml(state.textsToday[period][i] || (isDone ? state.intention : ''))}"
+            placeholder="Write intention or tap Anchor..."
+            onchange="updateSlotText('${period}', ${i}, this.value)"
+            class="flex-1 bg-transparent text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none truncate"
+          />
+          <button
+            onclick="toggleSlot('${period}', ${i})"
+            class="px-3 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition ${
+              isDone
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                : 'btn-gold'
+            }">
+            ${isDone ? 'Anchored ✓' : 'Anchor'}
+          </button>
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function updateSlotText(period, idx, val) {
+      state.textsToday[period][idx] = val;
+      if (val.trim().length > 3 && !state.completedToday[period][idx]) {
+        state.completedToday[peri
